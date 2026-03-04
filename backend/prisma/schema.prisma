@@ -1,0 +1,19 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+model Patient {
+  id            Int      @id @default(autoincrement())
+  name          String
+  phone         String
+  dischargeDate DateTime
+  callStatus    String   @default("Pending")
+  riskScore     Int?
+  riskCategory  String?
+  transcript    String?
+  createdAt     DateTime @default(now())
+}
