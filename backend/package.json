@@ -1,0 +1,16 @@
+﻿{
+  "name": "backend",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Minimal Express + SQLite backend in plain JavaScript",
+  "main": "src/server.js",
+  "scripts": {
+    "dev": "node --watch src/server.js",
+    "start": "node src/server.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "sql.js": "^1.13.0",
+    "typeorm": "^0.3.27"
+  }
+}
