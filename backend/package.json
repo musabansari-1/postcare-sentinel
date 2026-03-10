@@ -5,7 +5,7 @@
   "description": "Express + Prisma (SQLite) backend in plain JavaScript",
   "main": "src/server.js",
   "scripts": {
-    "dev": "node --watch src/server.js",
+    "dev": "node src/server.js",
     "start": "node src/server.js",
     "prisma:generate": "prisma generate",
     "prisma:migrate": "prisma migrate dev"
@@ -13,7 +13,11 @@
   "dependencies": {
     "@prisma/adapter-better-sqlite3": "^7.0.0",
     "@prisma/client": "^7.0.0",
-    "express": "^4.21.2"
+    "axios": "^1.13.6",
+    "cors": "^2.8.6",
+    "dotenv": "^17.3.1",
+    "express": "^4.21.2",
+    "node-cron": "^4.2.1"
   },
   "devDependencies": {
     "prisma": "^7.0.0"
