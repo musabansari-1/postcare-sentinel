@@ -6,14 +6,61 @@ datasource db {
   provider = "sqlite"
 }
 
+
 model Patient {
-  id            Int      @id @default(autoincrement())
-  name          String
-  phone         String
-  dischargeDate DateTime
-  callStatus    String   @default("Pending")
-  riskScore     Int?
-  riskCategory  String?
-  transcript    String?
-  createdAt     DateTime @default(now())
+  id                 Int      @id @default(autoincrement())
+  name               String
+  phone              String
+  primaryDiagnosis   String?
+  age                Int?
+
+  vulnerabilityIndex Int?
+  createdAt          DateTime @default(now())
+
+  callRecords        CallRecord[]
+  schedules          CallSchedule[]
+  carePlans          CarePlan[]
+}
+
+model CallRecord {
+  id                         Int      @id @default(autoincrement())
+
+  patientId                  Int
+  patient                    Patient  @relation(fields: [patientId], references: [id])
+
+  riskScore                  Int
+  readmissionRiskProbability Int
+
+  sentiment                  String?
+  trajectoryFlag             String?
+
+  recoveryTrendScore         Int?
+
+  riskDrivers                String?
+  summary                    String?
+
+  confidenceScore            Int?
+
+  createdAt                  DateTime @default(now())
+}
+
+model CallSchedule {
+  id           Int      @id @default(autoincrement())
+
+  patientId    Int
+  patient      Patient  @relation(fields: [patientId], references: [id])
+
+  scheduledFor DateTime
+  status       String   @default("Scheduled")
+
+  createdAt    DateTime @default(now())
+}
+
+model CarePlan {
+  id        Int      @id @default(autoincrement())
+  patientId Int
+  patient   Patient  @relation(fields: [patientId], references: [id])
+
+  plan      String
+  createdAt DateTime @default(now())
 }
