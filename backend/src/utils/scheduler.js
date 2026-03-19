@@ -16,7 +16,7 @@ async function triggerBolnaCall(patientId) {
 //     phone: patient.phone,
 //     patientId: patient.id
 //   });
-    await makeCall(patient.id);
+    await makeCall(patient.id, patient.phone);
 }
 
 cron.schedule("*/1 * * * *", async () => {

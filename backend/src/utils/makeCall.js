@@ -1,6 +1,6 @@
 const axios = require("axios");
 
-async function makeCall(patientId) {
+async function makeCall(patientId, phoneNumber) {
 
   try {
     // const response = await axios.post(
@@ -39,7 +39,7 @@ const response = await axios.post(
   "https://api.bolna.ai/call",
   {
     agent_id: process.env.AGENT_ID,
-    recipient_phone_number: process.env.RECIPIENT_PHONE_NUMBER,
+    recipient_phone_number: phoneNumber,
 
     user_data: {
       patient_id: patientId
